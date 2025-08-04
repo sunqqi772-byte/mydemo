@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国朝代变迁史</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .dynasty-item:hover .dynasty-detail {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-center mb-8 text-indigo-800">中国朝代变迁史</h1>
+        
+        <!-- 时间轴导航 -->
+        <div class="flex justify-center space-x-4 mb-8">
+            <button onclick="filterDynasty('all')" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">全部朝代</button>
+            <button onclick="filterDynasty('ancient')" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">上古时期</button>
+            <button onclick="filterDynasty('imperial')" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">帝国时期</button>
+            <button onclick="filterDynasty('modern')" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">近现代</button>
+        </div>
+
+        <!-- 朝代展示区域 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="dynastyContainer">
+            <!-- 上古时期 -->
+            <div class="dynasty-item ancient bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">夏朝</h2>
+                <p class="text-gray-600">约前2070年 - 前1600年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">中国第一个王朝，开创了世袭制度。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>第一个王朝</li>
+                        <li>禹传子启，开创世袭制</li>
+                        <li>青铜器的使用</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item ancient bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">商朝</h2>
+                <p class="text-gray-600">约前1600年 - 前1046年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">发展出成熟的青铜器文明和甲骨文。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>甲骨文的出现</li>
+                        <li>青铜器高度发展</li>
+                        <li>形成完整的礼制</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 帝国时期 -->
+            <div class="dynasty-item imperial bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">秦朝</h2>
+                <p class="text-gray-600">前221年 - 前207年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">中国历史上第一个中央集权统一帝国。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>统一度量衡</li>
+                        <li>统一文字</li>
+                        <li>修建长城</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item imperial bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">汉朝</h2>
+                <p class="text-gray-600">前202年 - 220年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">开创了"汉"文化，确立了儒家思想的正统地位。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>丝绸之路开通</li>
+                        <li>儒学兴盛</li>
+                        <li>张仲景医学</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item imperial bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">唐朝</h2>
+                <p class="text-gray-600">618年 - 907年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">中国历史上最强盛的朝代之一，文化艺术登峰造极。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>诗歌盛世</li>
+                        <li>开放包容</li>
+                        <li>科举制度完善</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item imperial bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">宋朝</h2>
+                <p class="text-gray-600">960年 - 1279年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">经济文化高度发展，科技创新活跃。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>活字印刷</li>
+                        <li>商业繁荣</li>
+                        <li>理学发展</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item imperial bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">元朝</h2>
+                <p class="text-gray-600">1271年 - 1368年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">建立了横跨欧亚的庞大帝国。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>元素剧发展</li>
+                        <li>天文历法进步</li>
+                        <li>海外贸易繁荣</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item imperial bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">明朝</h2>
+                <p class="text-gray-600">1368年 - 1644年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">中国最后一个汉族统治的朝代。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>郑和下西洋</li>
+                        <li>建造紫禁城</li>
+                        <li>《本草纲目》编撰</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item imperial bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">清朝</h2>
+                <p class="text-gray-600">1644年 - 1911年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">中国历史上最后一个封建王朝。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>康乾盛世</li>
+                        <li>《四库全书》编撰</li>
+                        <li>领土最大扩张</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 近现代 -->
+            <div class="dynasty-item modern bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">中华民国</h2>
+                <p class="text-gray-600">1912年 - 1949年</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">结束了中国两千多年的封建帝制。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>民主共和制确立</li>
+                        <li>新文化运动</li>
+                        <li>抗日战争胜利</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dynasty-item modern bg-white rounded-lg shadow-lg p-6 cursor-pointer transform hover:scale-105 transition-transform">
+                <h2 class="text-2xl font-bold text-indigo-600">中华人民共和国</h2>
+                <p class="text-gray-600">1949年 - 至今</p>
+                <div class="dynasty-detail hidden mt-4">
+                    <p class="text-gray-700">开创了社会主义现代化建设新纪元。</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-600">
+                        <li>改革开放</li>
+                        <li>经济快速发展</li>
+                        <li>全面建设小康社会</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterDynasty(type) {
+            const container = document.getElementById('dynastyContainer');
+            const items = container.getElementsByClassName('dynasty-item');
+            
+            for (let item of items) {
+                if (type === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = item.classList.contains(type) ? 'block' : 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
